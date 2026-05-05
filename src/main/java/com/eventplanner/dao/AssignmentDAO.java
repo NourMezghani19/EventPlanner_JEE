@@ -48,7 +48,7 @@ public class AssignmentDAO {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             return em.createQuery(
-                "SELECT a FROM Assignment a JOIN FETCH a.employee JOIN FETCH a.event ORDER BY a.event.startDate", Assignment.class)
+                "SELECT DISTINCT a FROM Assignment a JOIN FETCH a.employee e LEFT JOIN FETCH e.category JOIN FETCH a.event ORDER BY a.event.startDate", Assignment.class)
                 .getResultList();
         } finally {
             em.close();

@@ -18,12 +18,25 @@ public class UserDAO {
             em.close();
         }
     }
+    public User findByEmail(String email) {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            TypedQuery<User> q = em.createQuery(
+                    "SELECT u FROM User u LEFT JOIN FETCH u.category WHERE u.email = :email", User.class);
+            q.setParameter("email", email);
+            return q.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        } finally {
+            em.close();
+        }
+    }
 
     public User findByUsername(String username) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             TypedQuery<User> q = em.createQuery(
-                "SELECT u FROM User u LEFT JOIN FETCH u.category WHERE u.username = :username", User.class);
+                    "SELECT u FROM User u LEFT JOIN FETCH u.category WHERE u.username = :username", User.class);
             q.setParameter("username", username);
             return q.getSingleResult();
         } catch (NoResultException e) {
@@ -98,12 +111,12 @@ public class UserDAO {
         }
     }
 
-    public boolean usernameExists(String username) {
+    public boolean usernameExists(String email) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
             Long count = em.createQuery(
-                "SELECT COUNT(u) FROM User u WHERE u.username = :username", Long.class)
-                .setParameter("username", username)
+                "SELECT COUNT(u) FROM User u WHERE u.email = :email", Long.class)
+                .setParameter("email", email)
                 .getSingleResult();
             return count > 0;
         } finally {

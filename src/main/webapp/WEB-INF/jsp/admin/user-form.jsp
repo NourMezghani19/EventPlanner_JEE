@@ -54,11 +54,8 @@
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">Nom d'utilisateur *</label>
                     <input type="text" class="form-control" name="username"
-                           value="${user != null ? user.username : ''}"
-                           ${user != null ? 'readonly' : 'required'}>
-                    <c:if test="${user != null}">
-                        <small class="text-muted">Le nom d'utilisateur ne peut pas être modifié.</small>
-                    </c:if>
+                           value="${user != null ? user.username : ''}" required'>
+
                 </div>
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">

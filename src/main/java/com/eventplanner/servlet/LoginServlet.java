@@ -32,16 +32,17 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        String username = req.getParameter("username");
+        req.setCharacterEncoding("UTF-8");
+        String email = req.getParameter("email");
         String password = req.getParameter("password");
 
-        if (username == null || password == null || username.isEmpty() || password.isEmpty()) {
+        if (email == null || password == null || email.isEmpty() || password.isEmpty()) {
             req.setAttribute("error", "Veuillez saisir vos identifiants.");
             req.getRequestDispatcher("/WEB-INF/jsp/login.jsp").forward(req, resp);
             return;
         }
 
-        User user = userDAO.findByUsername(username.trim());
+        User user = userDAO.findByEmail(email.trim());
 
         if (user != null && BCrypt.checkpw(password, user.getPassword())) {
             HttpSession session = req.getSession(true);

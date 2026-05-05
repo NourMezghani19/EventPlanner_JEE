@@ -16,20 +16,27 @@ public class DataInitializer {
         try {
             em.getTransaction().begin();
 
+            // Fix existing users with null email (migration from username login)
+            em.createQuery(
+                            "UPDATE User u SET u.email = 'admin@eventplanner.com' " +
+                                    "WHERE u.role = :role AND u.email IS NULL")
+                    .setParameter("role", User.Role.ADMIN)
+                    .executeUpdate();
+
             // Check if admin already exists
             TypedQuery<Long> countQuery = em.createQuery(
-                "SELECT COUNT(u) FROM User u WHERE u.role = :role", Long.class);
+                    "SELECT COUNT(u) FROM User u WHERE u.role = :role", Long.class);
             countQuery.setParameter("role", User.Role.ADMIN);
             long adminCount = countQuery.getSingleResult();
 
             if (adminCount == 0) {
                 // Create default admin
                 User admin = new User(
-                    "admin",
-                    BCrypt.hashpw("admin123", BCrypt.gensalt()),
-                    "Administrateur Principal",
-                    "admin@eventplanner.com",
-                    User.Role.ADMIN
+                        "admin",
+                        BCrypt.hashpw("admin123", BCrypt.gensalt()),
+                        "Administrateur Principal",
+                        "admin@eventplanner.com",
+                        User.Role.ADMIN
                 );
                 em.persist(admin);
 
@@ -47,16 +54,16 @@ public class DataInitializer {
                 em.persist(catDecoration);
 
                 // Create sample employees
-                User emp1 = new User("jean.dupont", BCrypt.hashpw("pass123", BCrypt.gensalt()),
-                    "Jean Dupont", "jean.dupont@email.com", User.Role.EMPLOYEE);
+                User emp1 = new User("Emna", BCrypt.hashpw("Emna123", BCrypt.gensalt()),
+                        "Emna Abdelkefi ", "Emna.Abdelkefi@email.com", User.Role.EMPLOYEE);
                 emp1.setCategory(catTechnique);
 
-                User emp2 = new User("marie.martin", BCrypt.hashpw("pass123", BCrypt.gensalt()),
-                    "Marie Martin", "marie.martin@email.com", User.Role.EMPLOYEE);
+                User emp2 = new User("Mohamed", BCrypt.hashpw("Med123", BCrypt.gensalt()),
+                        "Mohamed Lahyeni", "Mohamed.Lahyeni@email.com", User.Role.EMPLOYEE);
                 emp2.setCategory(catAnimation);
 
-                User emp3 = new User("paul.bernard", BCrypt.hashpw("pass123", BCrypt.gensalt()),
-                    "Paul Bernard", "paul.bernard@email.com", User.Role.EMPLOYEE);
+                User emp3 = new User("Farah", BCrypt.hashpw("Farah123", BCrypt.gensalt()),
+                        "Farah Meselmeni", "Farah.Meselmeni@email.com", User.Role.EMPLOYEE);
                 emp3.setCategory(catRestauration);
 
                 em.persist(emp1);
@@ -65,27 +72,27 @@ public class DataInitializer {
 
                 // Create sample events
                 Event event1 = new Event(
-                    "Mariage de M. et Mme Dubois",
-                    "Cérémonie de mariage avec réception et dîner de gala.",
-                    LocalDate.of(2025, 6, 15),
-                    LocalDate.of(2025, 6, 16),
-                    "Château de Versailles, Paris"
+                        "Foire Internationale de Sfax",
+                        "Le grand rendez-vous économique et commercial de la région.",
+                        LocalDate.of(2025, 6, 15),
+                        LocalDate.of(2025, 6, 15),
+                        "Parc des Expositions du Nouveau Sfax"
                 );
 
                 Event event2 = new Event(
-                    "Conférence Tech Innovation 2025",
-                    "Conférence annuelle sur les nouvelles technologies et l'innovation digitale.",
-                    LocalDate.of(2025, 7, 10),
-                    LocalDate.of(2025, 7, 12),
-                    "Palais des Congrès, Tunis"
+                        "Festival International de Musique de Sfax",
+                        "Soirées musicales sous les étoiles dans le cadre historique de la Médina.",
+                        LocalDate.of(2025, 7, 20),
+                        LocalDate.of(2025, 7, 20),
+                        "Théâtre de Plein Air de Sidi Mansour"
                 );
 
                 Event event3 = new Event(
-                    "Soirée Gala Entreprise XYZ",
-                    "Soirée annuelle de remise des prix pour les employés.",
-                    LocalDate.of(2025, 8, 20),
-                    LocalDate.of(2025, 8, 20),
-                    "Hôtel El Mouradi, Tunis"
+                        "Soirée Fin d'Année IIT",
+                        "Cérémonie de remise des diplômes et soirée festive",
+                        LocalDate.of(2025, 6, 30),
+                        LocalDate.of(2025, 6, 30),
+                        "IIT , Sfax"
                 );
 
                 em.persist(event1);

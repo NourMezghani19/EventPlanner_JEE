@@ -19,9 +19,9 @@
 <div class="container py-4" style="max-width: 650px;">
     <div class="d-flex align-items-center gap-3 mb-4">
         <a href="${pageContext.request.contextPath}/admin/assignments" class="btn btn-outline-secondary btn-sm rounded-pill">
-            <i class="fas fa-arrow-left me-1"></i>Retour
+            Retour
         </a>
-        <h4 class="fw-bold mb-0"><i class="fas fa-user-check me-2 text-success"></i>Nouvelle Affectation</h4>
+        <h4 class="fw-bold mb-0">Nouvelle Affectation</h4>
     </div>
 
     <c:if test="${error != null}">
@@ -61,14 +61,14 @@
                     <input type="date" class="form-control" name="endDate" required>
                 </div>
                 <div class="col-12">
-                    <label class="form-label fw-semibold">Notes / Instructions</label>
+                    <label class="form-label fw-semibold">Instructions</label>
                     <textarea class="form-control" name="notes" rows="3"
                               placeholder="Instructions particulières pour cet employé..."></textarea>
                 </div>
             </div>
             <div class="d-flex gap-2 mt-4">
                 <button type="submit" class="btn btn-success rounded-pill px-4">
-                    <i class="fas fa-user-check me-2"></i>Affecter l'employé
+                    Affecter l'employé
                 </button>
                 <a href="${pageContext.request.contextPath}/admin/assignments" class="btn btn-outline-secondary rounded-pill px-4">Annuler</a>
             </div>

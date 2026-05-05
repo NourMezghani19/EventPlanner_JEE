@@ -8,9 +8,46 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
+    :root {
+          --rose:          #f43f5e;
+          --rose-dark:     #be123c;
+          --rose-mid:      #fb7185;
+          --rose-soft:     #fecdd3;
+          --rose-ultra:    #fff1f3;
+          --peach:         #fb923c;
+          --peach-soft:    #fed7aa;
+          --peach-ultra:   #fff7ed;
+          --mauve:         #c084fc;
+          --mauve-soft:    #e9d5ff;
+          --mauve-ultra:   #faf5ff;
+          --amber:         #f59e0b;
+          --amber-soft:    #fde68a;
+          --amber-ultra:   #fffbeb;
+          --cream:         #fdf6f8;
+          --cream-2:       #fef0f3;
+          --surface:       #ffffff;
+          --text-1:        #1c0a10;
+          --text-2:        #6b3748;
+          --text-3:        #b08090;
+          --border:        #fbd5dc;
+          --border-2:      #fce7ec;
+          --font-d:        'Playfair Display', serif;
+          --font-b:        'Plus Jakarta Sans', sans-serif;
+          --r:             16px;
+        }
         body { background: #f4f6fb; padding-top: 70px; }
         .card { border: none; border-radius: 15px; box-shadow: 0 2px 15px rgba(0,0,0,0.06); }
         .avatar { width: 38px; height: 38px; border-radius: 50%; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; }
+        .btn-new {
+              display: inline-flex; align-items: center; gap: 0.4rem;
+              background: linear-gradient(135deg, var(--rose), var(--rose-mid));
+              color: white; font-size: 0.8rem; font-weight: 600;
+              padding: 0.45rem 1rem; border-radius: 50px;
+              text-decoration: none; border: none;
+              box-shadow: 0 3px 12px rgba(244,63,94,0.35);
+              transition: transform 0.18s, box-shadow 0.18s;
+              font-family: var(--font-b);
+            }
     </style>
 </head>
 <body>
@@ -18,10 +55,9 @@
 <div class="container-fluid px-4 py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="fw-bold mb-0"><i class="fas fa-users me-2 text-primary"></i>Gestion des Employés</h4>
-            <p class="text-muted mb-0">Gérer les comptes prestataires</p>
+            <h4 class="fw-bold mb-0">Gestion des Employés</h4>
         </div>
-        <a href="${pageContext.request.contextPath}/admin/users?action=new" class="btn btn-primary rounded-pill">
+        <a href="${pageContext.request.contextPath}/admin/users?action=new" class="btn-new">
             <i class="fas fa-plus me-2"></i>Nouvel employé
         </a>
     </div>
@@ -56,19 +92,16 @@
                         <c:forEach var="user" items="${users}">
                         <tr>
                             <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="avatar" style="background:#e0e7ff; color:#4f46e5;">
-                                        ${user.fullName.substring(0,1)}
-                                    </div>
-                                    <strong>${user.fullName}</strong>
+                                <div>
+                                    ${user.fullName}
                                 </div>
                             </td>
-                            <td><code>${user.username}</code></td>
+                            <td>${user.username}</td>
                             <td>${user.email}</td>
                             <td>
                                 <c:choose>
                                     <c:when test="${user.category != null}">
-                                        <span class="badge bg-info text-dark">${user.category.name}</span>
+                                        <span >${user.category.name}</span>
                                     </c:when>
                                     <c:otherwise><span class="text-muted">—</span></c:otherwise>
                                 </c:choose>
@@ -76,21 +109,21 @@
                             <td>
                                 <c:choose>
                                     <c:when test="${user.role == 'ADMIN'}">
-                                        <span class="badge bg-danger">Administrateur</span>
+                                        <span >Administrateur</span>
                                     </c:when>
-                                    <c:otherwise><span class="badge bg-success">Employé</span></c:otherwise>
+                                    <c:otherwise><span>Employé</span></c:otherwise>
                                 </c:choose>
                             </td>
                             <td>
                                 <c:if test="${user.role != 'ADMIN'}">
                                 <a href="${pageContext.request.contextPath}/admin/users?action=edit&id=${user.id}"
                                    class="btn btn-sm btn-outline-primary me-1">
-                                    <i class="fas fa-edit"></i>
+                                    Modifier
                                 </a>
                                 <a href="${pageContext.request.contextPath}/admin/users?action=delete&id=${user.id}"
                                    class="btn btn-sm btn-outline-danger"
                                    onclick="return confirm('Supprimer cet employé ?')">
-                                    <i class="fas fa-trash"></i>
+                                    Supprimer
                                 </a>
                                 </c:if>
                             </td>
