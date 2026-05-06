@@ -52,52 +52,6 @@ public class DataInitializer {
                 em.persist(catTechnique);
                 em.persist(catSecurite);
                 em.persist(catDecoration);
-
-                // Create sample employees
-                User emp1 = new User("Emna", BCrypt.hashpw("Emna123", BCrypt.gensalt()),
-                        "Emna Abdelkefi ", "Emna.Abdelkefi@email.com", User.Role.EMPLOYEE);
-                emp1.setCategory(catTechnique);
-
-                User emp2 = new User("Mohamed", BCrypt.hashpw("Med123", BCrypt.gensalt()),
-                        "Mohamed Lahyeni", "Mohamed.Lahyeni@email.com", User.Role.EMPLOYEE);
-                emp2.setCategory(catAnimation);
-
-                User emp3 = new User("Farah", BCrypt.hashpw("Farah123", BCrypt.gensalt()),
-                        "Farah Meselmeni", "Farah.Meselmeni@email.com", User.Role.EMPLOYEE);
-                emp3.setCategory(catRestauration);
-
-                em.persist(emp1);
-                em.persist(emp2);
-                em.persist(emp3);
-
-                // Create sample events
-                Event event1 = new Event(
-                        "Foire Internationale de Sfax",
-                        "Le grand rendez-vous économique et commercial de la région.",
-                        LocalDate.of(2025, 6, 15),
-                        LocalDate.of(2025, 6, 15),
-                        "Parc des Expositions du Nouveau Sfax"
-                );
-
-                Event event2 = new Event(
-                        "Festival International de Musique de Sfax",
-                        "Soirées musicales sous les étoiles dans le cadre historique de la Médina.",
-                        LocalDate.of(2025, 7, 20),
-                        LocalDate.of(2025, 7, 20),
-                        "Théâtre de Plein Air de Sidi Mansour"
-                );
-
-                Event event3 = new Event(
-                        "Soirée Fin d'Année IIT",
-                        "Cérémonie de remise des diplômes et soirée festive",
-                        LocalDate.of(2025, 6, 30),
-                        LocalDate.of(2025, 6, 30),
-                        "IIT , Sfax"
-                );
-
-                em.persist(event1);
-                em.persist(event2);
-                em.persist(event3);
             }
 
             em.getTransaction().commit();

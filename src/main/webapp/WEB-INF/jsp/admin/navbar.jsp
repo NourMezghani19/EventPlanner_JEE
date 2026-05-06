@@ -141,13 +141,13 @@
   </ul>
 
   <div class="user-area" tabindex="0">
-    <a class="user-pill" href="#">
-      ${sessionScope.loggedUser.fullName}
-    </a>
-    <div class="dropdown-panel">
-      <a href="${pageContext.request.contextPath}/logout">
-       Déconnexion
+      <a class="user-pill" href="#">
+        ${sessionScope.loggedUser.fullName}
       </a>
+      <div class="dropdown-panel">
+        <a href="${pageContext.request.contextPath}/logout">
+         <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
+        </a>
+      </div>
     </div>
-  </div>
 </nav>
